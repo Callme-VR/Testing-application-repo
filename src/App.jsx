@@ -20,6 +20,13 @@ const ChildComponent = memo(function ChildComponent({ count, onCalculate }) {
   );
 });
 
+
+
+// parent component
+
+
+
+
 function App() {
   const [count, setCount] = useState(0);
   const [count2, setCount2] = useState(0);
@@ -34,6 +41,16 @@ function App() {
     console.log("useMemo: Recalculating...");
     return count * 2;
   }, [count]); // Dependency array - only recalculate when count changes
+
+
+  
+  // parent component ke child bhi child components b rerender hote uska
+// tree datastructure and hieracry h
+
+// solution- memoization technique
+// memo function
+
+
 
   // useCallback example: Memoize the callback function to prevent unnecessary re-renders of ChildComponent
   const calculate = useCallback((num) => {
